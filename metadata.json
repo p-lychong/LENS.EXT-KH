@@ -1,0 +1,6 @@
+{
+  "name": "LensText - AI OCR Tool",
+  "description": "Extract text from any photo or video frame using Google Gemini AI. Includes a copyable Python script for developers to use in their own projects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-accent: var(--accent);
+  --color-bg-dark: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-text-main: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-border-subtle: var(--border-color);
+}
+
+:root {
+  --accent: #CCFF00;
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #141414;
+  --text-primary: #FFFFFF;
+  --text-muted: rgba(255, 255, 255, 0.4);
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+:root.light {
+  --bg-primary: #F0F0F0;
+  --bg-secondary: #FFFFFF;
+  --text-primary: #141414;
+  --text-muted: rgba(20, 20, 20, 0.6);
+  --border-color: rgba(20, 20, 20, 0.1);
+  --accent: #9dc200; /* Darker lime for contrast */
+}
+
+@layer base {
+  body {
+    @apply antialiased bg-bg-dark text-text-main transition-colors duration-300;
+  }
+}
+
+/* Custom Scrollbar for the technical look */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--accent), transparent 80%);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--accent), transparent 60%);
+}
+
+.mask-fade {
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+
+/* ReactCrop Theme Overrides */
+.ReactCrop {
+  border: 1px solid rgba(204, 255, 0, 0.2);
+}
+
+.ReactCrop__crop-selection {
+  border: 2px solid #CCFF00 !important;
+  box-shadow: 0 0 0 9999em rgba(0, 0, 0, 0.5) !important;
+}
+
+.ReactCrop__handle {
+  background-color: #CCFF00 !important;
+  border: 1px solid #000 !important;
+  width: 12px !important;
+  height: 12px !important;
+}
+
+.ReactCrop__handle--nw { top: -6px; left: -6px; }
+.ReactCrop__handle--ne { top: -6px; right: -6px; }
+.ReactCrop__handle--sw { bottom: -6px; left: -6px; }
+.ReactCrop__handle--se { bottom: -6px; right: -6px; }
+
+/* Zoom Slider Styling */
+#zoom-slider {
+  @apply h-1 bg-border-subtle rounded-none appearance-none cursor-pointer;
+}
+
+#zoom-slider::-webkit-slider-thumb {
+  @apply appearance-none w-4 h-4 bg-accent border-2 border-bg-dark rounded-none cursor-pointer;
+}
+
+#zoom-slider::-moz-range-thumb {
+  @apply w-4 h-4 bg-accent border-2 border-bg-dark rounded-none cursor-pointer;
+}
